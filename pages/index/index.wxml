@@ -1,0 +1,152 @@
+<view class="page">
+  <!-- 顶部状态栏 -->
+  <view class="top">
+    <view>
+      <view class="title">蓝牙控制终端</view>
+    </view>
+
+    <view class="state {{connected ? 'state-on' : scanning ? 'state-scan' : 'state-off'}}">
+      {{connected ? '已连接' : scanning ? '扫描中' : '未连接'}}
+    </view>
+  </view>
+
+  <!-- 当前状态 -->
+  <view class="status-line">
+    <text class="status-label">状态：</text>
+    <text class="status-text">{{status}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button
+      class="btn-main"
+      bindtap="onStartScan"
+      loading="{{scanning}}"
+      disabled="{{connected}}"
+    >
+      扫描 ESP32 设备
+    </button>
+
+    <button
+      class="btn-normal"
+      bindtap="onStopScan"
+      wx:if="{{scanning}}"
+    >
+      停止扫描
+    </button>
+
+    <button
+      class="btn-danger"
+      bindtap="onDisconnect"
+      wx:if="{{connected}}"
+    >
+      断开连接
+    </button>
+  </view>
+
+  <!-- 设备列表 -->
+  <view class="block-title">
+    设备列表
+    <text class="count">{{esp32Devices.length}} 台</text>
+  </view>
+
+  <view wx:if="{{esp32Devices.length === 0}}" class="empty">
+    暂未发现 ESP32 设备。
+  </view>
+
+  <view class="device-list">
+    <view
+      wx:for="{{esp32Devices}}"
+      wx:key="deviceId"
+      class="device-row"
+      data-device-id="{{item.deviceId}}"
+      bindtap="onSelectDevice"
+    >
+      <view class="device-left">
+        <view class="device-name">{{item.name}}</view>
+        <view class="device-id">{{item.deviceId}}</view>
+      </view>
+
+      <view class="device-right">
+        <view class="rssi">RSSI {{item.RSSI}}</view>
+        <view class="link-text">连接</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 当前连接信息 -->
+  <view wx:if="{{deviceId}}" class="connect-info">
+    <view class="block-title">当前连接</view>
+
+    <view class="info-line">
+      <text class="info-key">Device ID</text>
+      <text class="info-val">{{deviceId}}</text>
+    </view>
+
+    <view class="info-line">
+      <text class="info-key">Service</text>
+      <text class="info-val">{{serviceId}}</text>
+    </view>
+
+    <view class="info-line">
+      <text class="info-key">Write</text>
+      <text class="info-val">{{writeCharacteristicId}}</text>
+    </view>
+
+    <view class="info-line">
+      <text class="info-key">Notify</text>
+      <text class="info-val">{{notifyCharacteristicId}}</text>
+    </view>
+  </view>
+
+  <!-- 指令发送 -->
+  <view wx:if="{{connected}}" class="command-area">
+    <view class="block-title">指令发送</view>
+
+    <textarea
+      class="hex-input"
+      value="{{commandHex}}"
+      bindinput="onCommandInput"
+      placeholder="例如：01 03 00 03 00 01"
+      maxlength="-1"
+    />
+
+    <view class="tip">
+      直接发送 HEX 不自动加 CRC；Modbus 发送会自动追加 CRC16。
+    </view>
+
+    <view class="send-buttons">
+      <button class="btn-normal" bindtap="onSendHex">
+        直接发送 HEX
+      </button>
+
+      <button class="btn-main" bindtap="onSendModbus">
+        追加 CRC 后发送
+      </button>
+    </view>
+  </view>
+
+  <!-- 数据监控 -->
+  <view class="block-title">数据监控</view>
+
+  <view class="data-row">
+    <view class="data-label">TX</view>
+    <view class="data-value {{sendHex ? '' : 'empty-text'}}">
+      {{sendHex || '暂无发送数据'}}
+    </view>
+  </view>
+
+  <view class="data-row">
+    <view class="data-label">RX</view>
+    <view class="data-value rx {{receivedHex ? '' : 'empty-text'}}">
+      {{receivedHex || '暂无接收数据'}}
+    </view>
+  </view>
+
+  <view class="data-row">
+    <view class="data-label">RTT</view>
+    <view class="data-value {{delayMs !== '' ? '' : 'empty-text'}}">
+      {{delayMs !== '' ? delayMs + ' ms' : '暂无延迟数据'}}
+    </view>
+  </view>
+</view>

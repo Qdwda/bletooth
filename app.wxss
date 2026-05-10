@@ -1,0 +1,15 @@
+.page {
+  padding: 32rpx;
+}
+
+.title {
+  margin-bottom: 32rpx;
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.status {
+  margin-top: 32rpx;
+  color: #666;
+  font-size: 28rpx;
+}

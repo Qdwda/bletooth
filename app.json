@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "蓝牙远程调试模块",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "permission": {
+    "scope.bluetooth": {
+      "desc": "用于搜索并连接蓝牙设备"
+    },
+    "scope.userLocation": {
+      "desc": "用于搜索附近蓝牙设备"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

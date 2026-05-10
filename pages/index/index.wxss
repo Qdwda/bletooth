@@ -1,0 +1,281 @@
+page {
+  background: #f3f4f6;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx;
+  box-sizing: border-box;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+button::after {
+  border: none;
+}
+
+/* 顶部 */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 0 24rpx;
+  border-bottom: 4rpx solid #2f343b;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #111827;
+}
+
+.subtitle {
+  margin-top: 8rpx;
+  color: #6b7280;
+  font-size: 24rpx;
+}
+
+.state {
+  min-width: 120rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 8rpx;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.state-on {
+  color: #ffffff;
+  background: #16a34a;
+}
+
+.state-scan {
+  color: #ffffff;
+  background: #f97316;
+}
+
+.state-off {
+  color: #ffffff;
+  background: #6b7280;
+}
+
+/* 状态行 */
+.status-line {
+  margin-top: 24rpx;
+  padding: 20rpx 0;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 28rpx;
+}
+
+.status-label {
+  color: #6b7280;
+  font-weight: 700;
+}
+
+.status-text {
+  color: #111827;
+  font-weight: 700;
+}
+
+/* 按钮 */
+.actions,
+.send-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-top: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.btn-main,
+.btn-normal,
+.btn-danger {
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 8rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.btn-main {
+  color: #ffffff;
+  background: #f97316;
+}
+
+.btn-main[disabled] {
+  color: #9ca3af !important;
+  background: #e5e7eb !important;
+}
+
+.btn-normal {
+  color: #111827;
+  background: #e5e7eb;
+}
+
+.btn-danger {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+/* 标题 */
+.block-title {
+  margin-top: 32rpx;
+  margin-bottom: 16rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 31rpx;
+  font-weight: 800;
+  color: #111827;
+}
+
+.count {
+  margin-left: 16rpx;
+  color: #f97316;
+  font-size: 24rpx;
+}
+
+/* 空状态 */
+.empty {
+  padding: 20rpx 0;
+  color: #6b7280;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+/* 设备列表 */
+.device-list {
+  border-top: 1px solid #d1d5db;
+}
+
+.device-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.device-row:active {
+  background: #e5e7eb;
+}
+
+.device-left {
+  flex: 1;
+  min-width: 0;
+  padding-right: 20rpx;
+}
+
+.device-name {
+  font-size: 31rpx;
+  font-weight: 800;
+  color: #111827;
+}
+
+.device-id {
+  margin-top: 8rpx;
+  color: #6b7280;
+  font-size: 22rpx;
+  line-height: 1.5;
+  word-break: break-all;
+  font-family: monospace;
+}
+
+.device-right {
+  min-width: 130rpx;
+  text-align: right;
+}
+
+.rssi {
+  color: #374151;
+  font-size: 22rpx;
+}
+
+.link-text {
+  margin-top: 10rpx;
+  color: #f97316;
+  font-size: 25rpx;
+  font-weight: 800;
+}
+
+/* 当前连接信息 */
+.connect-info {
+  margin-top: 10rpx;
+}
+
+.info-line {
+  padding: 18rpx 0;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.info-key {
+  display: block;
+  margin-bottom: 8rpx;
+  color: #6b7280;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.info-val {
+  display: block;
+  color: #111827;
+  font-size: 23rpx;
+  line-height: 1.6;
+  word-break: break-all;
+  font-family: monospace;
+}
+
+/* 指令发送 */
+.command-area {
+  margin-top: 20rpx;
+}
+
+.hex-input {
+  width: 100%;
+  min-height: 170rpx;
+  box-sizing: border-box;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #cfd4dc;
+  font-size: 29rpx;
+  line-height: 1.7;
+  font-family: monospace;
+}
+
+.tip {
+  margin-top: 14rpx;
+  color: #6b7280;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+/* 数据监控 */
+.data-row {
+  padding: 22rpx 0;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.data-label {
+  margin-bottom: 8rpx;
+  color: #6b7280;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.data-value {
+  color: #111827;
+  font-size: 25rpx;
+  line-height: 1.7;
+  word-break: break-all;
+  font-family: monospace;
+}
+
+.rx {
+  color: #15803d;
+}
+
+.empty-text {
+  color: #9ca3af;
+  font-family: initial;
+}
